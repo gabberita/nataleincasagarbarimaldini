@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Natale in Casa Garbari Maldini 2026</title>
+<style>
+  body{margin:0;background:#fff;color:#FF073A;font-family:Arial,sans-serif;line-height:1.6;text-align:center}
+  main{max-width:880px;margin:0 auto;padding:32px 20px 64px}
+  h1,.firma{font-size:clamp(12px,4.4vw,22px);line-height:1.3;font-weight:700;margin:16px 0;text-align:left;white-space:nowrap}
+  .bottone{font-family:Arial,sans-serif}
+  #albero{display:block;color:#FF073A;text-decoration:none;font-family:Arial,sans-serif;line-height:1.15}
+  .riga{display:flex;justify-content:space-between;white-space:nowrap;margin:0 auto}
+  .riga:only-child,.sola{justify-content:center}
+  .bottone{display:inline-block;border:2px solid #FF073A;color:#FF073A;padding:12px 26px;font-size:20px;font-weight:700;text-decoration:none}
+  .bottone:hover,.bottone:focus-visible{background:#FF073A;color:#fff}
+  #albero::before{content:"";display:block;width:52px;height:50px;margin:0 auto 4px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='2 2 20 19'%3E%3Cpath fill='%23FF073A' d='M12 2l2.35 7.26H22l-6.18 4.49L18.18 21 12 16.51 5.82 21l2.36-7.25L2 9.26h7.65z'/%3E%3C/svg%3E") center / contain no-repeat}
+  body::before{content:"";position:fixed;inset:0;z-index:-1;background:url("sfondo.jpg") center / cover}
+  body{background:transparent}
+  @media (min-width:700px){
+    body{position:relative;min-height:100vh}
+    body::before{position:absolute;background-size:100% 100%}
+  }
+</style>
+</head>
+<body>
+<main>
+  <h1>Natale in Casa Garbari Maldini 2026</h1>
+  <a id="albero" class="playlist" href="#" target="_blank" rel="noopener" aria-label="Apri la playlist di Natale su YouTube">Apri la playlist</a>
+  <a class="bottone playlist" href="#" target="_blank" rel="noopener">Clicca qui o sull’albero!</a>
+  <p class="firma">Auguri da Checco, Nico, Chiara &amp; Gio</p>
+</main>
+
+<script>
+// 1) Link della playlist
+const PLAYLIST = "https://youtube.com/playlist?list=PLdJ48bA7Btoo&si=eDZ1s_-vO4L3okHn";
+
+document.querySelectorAll(".playlist").forEach(a => a.href = PLAYLIST);
+
+// 2) Le parole che compongono l'albero
+const video = ["eJ2OWo0wfiU","QSb_UKSw37Q","uMdx-VNuAVU","kVTVWRaAImM","boJhWtw-6Gg","4ZnHNjaSG5M","Cv9NSR-2DwM","fngFhjEidPU","vguU2oJm9uM","WrAV5EVI4tU","QBb5QvRgbFU","A_nto6Nn84g","5Wq1iDyEjF8","Id-ZDSp1Cro","crWbG90dChw","V0gKh8OA0E0"];
+const parole = video.flatMap(v => ["https://www.","youtube.","com/watch?","v=" + v]);
+const albero = document.getElementById("albero");
+
+function disegna(){
+  const W = albero.clientWidth;
+  const corpo = Math.max(8, Math.min(13, W / 66));
+  const righe = 50;
+  let n = 0;
+  albero.textContent = "";
+
+  function riga(larghezza){
+    const div = document.createElement("div");
+    div.className = "riga";
+    div.style.width = larghezza + "px";
+    div.style.fontSize = corpo + "px";
+    albero.appendChild(div);
+    let usati = 0, scarti = 0;
+    // aggiunge parole finché ce ne stanno; se una è troppo lunga prova le successive
+    while (scarti < 8){
+      const s = document.createElement("span");
+      s.textContent = parole[n++ % parole.length];
+      div.appendChild(s);
+      const spazio = s.offsetWidth + (usati ? corpo * .3 : 0);
+      if (usati + spazio <= larghezza) usati += spazio;
+      else { s.remove(); scarti++; }
+    }
+    if (!div.children.length){
+      // le righe in cima si rimpiccioliscono per restare a punta
+      const s = document.createElement("span");
+      s.textContent = parole[n++ % parole.length];
+      div.appendChild(s);
+      div.style.fontSize = corpo * larghezza / s.offsetWidth + "px";
+    }
+    if (div.children.length === 1) div.classList.add("sola");
+  }
+
+  for (let i = 1; i <= righe; i++) riga(W * i / righe);
+  for (let i = 0; i < 7; i++) riga(W * .18); // tronco
+}
+
+let ultima = 0;
+new ResizeObserver(() => {
+  if (albero.clientWidth !== ultima){ ultima = albero.clientWidth; disegna(); }
+}).observe(albero);
+</script>
+</body>
+</html>
